@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <!-- Mobile Responsiveness -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Referrer Policy -->
+    <meta name="referrer" content="always" />
+    <!-- SEO Meta Description -->
+    <meta name="description" content="Calculadora de inflación Argentina - Una herramienta simple para conocer el impacto de la inflación en tu dinero. Ingresa valores y obtén resultados precisos al instante." />
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="calculadora de inflación, inflación Argentina, economía, poder adquisitivo, finanzas personales, cálculo de inflación" />
+    <title>Calculadora de Inflación Argentina.</title>
+    <!-- Canonical Tag (empty) -->
+    <link href="" rel="canonical" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #121212;
+            color: #e0e0e0;
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1e1e2f;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.75);
+            padding: 3rem 3.5rem;
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            border: 2px solid #6200ea;
+        }
+        h1 {
+            color: #bb86fc;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            border: 2px solid #3700b3;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            font-weight: 600;
+            background: #92929d;
+            box-shadow: inset 2px 2px 6px #12121b, inset -2px -2px 6px #2d2d3d;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        select:focus, input[type="number"]:focus {
+            border-color: #bb86fc;
+            box-shadow: 0 0 12px #d7d1dfaa;
+            outline: none;
+            background: #1a15af;
+            color: #ffffff;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #d0bcff;
+            font-size: 1.05rem;
+            letter-spacing: 0.4px;
+        }
+        button {
+            margin-top: 1rem;
+            width: 100%;
+            padding: 1.35rem 0;
+            background: linear-gradient(90deg, #bb86fc, #3700b3);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+            box-shadow: 0 10px 30px rgba(187, 134, 252, 0.8);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #3700b3, #bb86fc);
+            box-shadow: 0 12px 38px rgba(115, 35, 219, 1);
+        }
+        .result {
+            margin-top: 2.2rem;
+            padding: 1.5rem 1rem;
+            background: #29294d;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #bb86fc;
+            box-shadow: inset 0 0 15px #6200ea88;
+            letter-spacing: 0.6px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        article {
+            margin-top: 3.5rem;
+            line-height: 1.75;
+            font-size: 1.12rem;
+            color: #d0bcff;
+            font-weight: 600;
+            letter-spacing: 0.45px;
+            text-align: justify;
+        }
+        a.cta-button {
+            display: block;
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem 0;
+            font-weight: 700;
+            color: #1a1a2e;
+            background: #bb86fc;
+            text-decoration: none;
+            border-radius: 24px;
+            box-shadow: 0 10px 36px rgba(187, 134, 252, 0.85);
+            transition: background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.9px;
+        }
+        a.cta-button:hover {
+            background: #7f39fb;
+            color: #eaeaea;
+            box-shadow: 0 14px 44px rgba(126, 91, 223, 1);
+        }
+        /* Author Profile */
+        .author-profile {
+            display: flex;
+            align-items: center;
+            margin-top: 3.8rem;
+            padding-top: 2rem;
+            border-top: 1px solid #3f3a57;
+        }
+        .author-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(187, 134, 252, 0.5);
+            flex-shrink: 0;
+            background: url('https://i.pravatar.cc/70?u=juan-perez-dark') center center/cover no-repeat;
+            margin-right: 1.4rem;
+        }
+        .author-info {
+            font-size: 1rem;
+            color: #d0bcff;
+        }
+        .author-info strong {
+            display: block;
+            font-weight: 700;
+            font-size: 1.12rem;
+            margin-bottom: 0.15rem;
+        }
+        .author-info span {
+            color: #9a86cc;
+            font-style: italic;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 1.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            a.cta-button {
+                font-size: 1.1rem;
+                padding: 1.2rem 0;
+                color: #2c2a4a;
+            }
+            .author-photo {
+                width: 60px;
+                height: 60px;
+                margin-right: 1rem;
+            }
+            .author-info strong {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Inflación Colombia</h1>
+        <select id="citySelector" aria-label="Seleccionar ciudad para calculadora">
+            <option value="https://calculadorade-inflacion.com/index.html" selected>Calculadora de Inflación Argentina</option>
+            <option value="https://calculadorade-inflacion.com/calculadora-ipc-chile.html">Calculadora de la inflación de Chile.</option>
+            <option value="https://calculadorade-inflacion.com/colombia.html">Calculadora de Inflación Colombia.</option>
+            <option value="https://calculadorade-inflacion.com/mexico.html">Calculadora de Inflación México.</option>
+            <option value="https://calculadorade-inflacion.com/paraguay.html">Calculadora de la inflación Paraguay.</option>
+            <option value="https://calculadorade-inflacion.com/peru.html">Calculadora de inflación de Perú.</option>
+            <option value="https://calculadorade-inflacion.com/uruguay.html">Calculadora de inflación Uruguay.</option>
+            <option value="https://calculadorade-inflacion.com/united-state.html">US Inflation Calculator.</option>
+        </select>
+        <label for="amount">Cantidad inicial (en moneda local):</label>
+        <input type="number" id="amount" min="0" step="0.01" placeholder="Ejemplo: 1000" />
+        <label for="startYear">Año inicial:</label>
+        <input type="number" id="startYear" min="1900" max="2100" placeholder="Ejemplo: 2020" />
+        <label for="endYear">Año final:</label>
+        <input type="number" id="endYear" min="1900" max="2100" placeholder="Ejemplo: 2024" />
+        <button onclick="calculateInflation()">Calcular Inflación</button>
+        <div id="result" class="result" aria-live="polite"></div>
+        <a href="https://calculadorade-inflacion.com/colombia.html" class="cta-button">Calculadora de Inflación Colombia</a>
+        <article>
+            <p>
+                La inflación es un factor económico que afecta el poder adquisitivo del dinero. Esta calculadora permite estimar cómo la inflación puede impactar tus finanzas personales a lo largo de los años. Ingresa la cantidad inicial y los años para obtener una estimación del valor ajustado por inflación.
+            </p>
+        </article>
+        <div class="author-profile" aria-label="Información del autor">
+            <div class="author-photo" role="img" aria-label="Foto del autor"></div>
+            <div class="author-info">
+                <strong>Juan Pérez</strong>
+                <span>Economista y asesor financiero</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        const selector = document.getElementById('citySelector');
+        selector.addEventListener('change', function() {
+            if(this.value) window.location.href = this.value;
+        });
+        function calculateInflation() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const startYear = parseInt(document.getElementById('startYear').value);
+            const endYear = parseInt(document.getElementById('endYear').value);
+            const resultDiv = document.getElementById('result');
+            if(!amount || !startYear || !endYear) {
+                resultDiv.textContent = 'Por favor, completa todos los campos.';
+                resultDiv.style.color = '#cf6679';
+                return;
+            }
+            if(endYear <= startYear) {
+                resultDiv.textContent = 'El año final debe ser mayor que el año inicial.';
+                resultDiv.style.color = '#cf6679';
+                return;
+            }
+            const years = endYear - startYear;
+            const inflationRate = 0.03; // 3% anual
+            const adjustedAmount = amount * Math.pow(1 + inflationRate, years);
+            resultDiv.style.color = '#bb86fc';
+            resultDiv.textContent = `Cantidad ajustada por inflación para ${years} años: ${adjustedAmount.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
